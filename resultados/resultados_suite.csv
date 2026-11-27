@@ -1,0 +1,31 @@
+modelo,sequencia,esperado,pos_esperada,obtido,pos_obtida,ok
+pagamento,solicitacao > analise > aprovacao > pagamento,ACEITA,,ACEITA,,True
+pagamento,solicitacao > pagamento,TRANSICAO_INVALIDA,1,TRANSICAO_INVALIDA,1,True
+pagamento,(vazia),INCOMPLETA,0,INCOMPLETA,0,True
+pagamento,solicitacao > analise,INCOMPLETA,2,INCOMPLETA,2,True
+pagamento,solicitacao > analise > aprovacao,INCOMPLETA,3,INCOMPLETA,3,True
+pagamento,analise > solicitacao,TRANSICAO_INVALIDA,0,TRANSICAO_INVALIDA,0,True
+pagamento,solicitacao > solicitacao,TRANSICAO_INVALIDA,1,TRANSICAO_INVALIDA,1,True
+pagamento,solicitacao > analise > aprovacao > pagamento > pagamento,TRANSICAO_INVALIDA,4,TRANSICAO_INVALIDA,4,True
+pagamento,solicitacao > analise > estornar,DESCONHECIDA,2,DESCONHECIDA,2,True
+pagamento,solicitacao > aprovacao > analise > pagamento,TRANSICAO_INVALIDA,1,TRANSICAO_INVALIDA,1,True
+documentos,protocolar > analisar > aprovar > arquivar,ACEITA,,ACEITA,,True
+documentos,protocolar > analisar > reprovar > arquivar,ACEITA,,ACEITA,,True
+documentos,protocolar > analisar > reprovar > corrigir > analisar > aprovar > arquivar,ACEITA,,ACEITA,,True
+documentos,protocolar > aprovar,TRANSICAO_INVALIDA,1,TRANSICAO_INVALIDA,1,True
+documentos,protocolar > analisar > aprovar,INCOMPLETA,3,INCOMPLETA,3,True
+documentos,protocolar > analisar > aprovar > reprovar,TRANSICAO_INVALIDA,3,TRANSICAO_INVALIDA,3,True
+documentos,protocolar > analisar > reprovar > corrigir,INCOMPLETA,4,INCOMPLETA,4,True
+documentos,arquivar,TRANSICAO_INVALIDA,0,TRANSICAO_INVALIDA,0,True
+documentos,protocolar > analisar > assinar,DESCONHECIDA,2,DESCONHECIDA,2,True
+documentos,protocolar > analisar > aprovar > arquivar > arquivar,TRANSICAO_INVALIDA,4,TRANSICAO_INVALIDA,4,True
+recrutamento,divulgar_vaga > triar_curriculos > entrevistar > oferecer_vaga > aceitar_oferta,ACEITA,,ACEITA,,True
+recrutamento,divulgar_vaga > triar_curriculos > entrevistar > oferecer_vaga > recusar_oferta,ACEITA,,ACEITA,,True
+recrutamento,divulgar_vaga > triar_curriculos > reprovar_candidato,ACEITA,,ACEITA,,True
+recrutamento,divulgar_vaga > triar_curriculos > entrevistar > reprovar_candidato,ACEITA,,ACEITA,,True
+recrutamento,divulgar_vaga > triar_curriculos > oferecer_vaga,TRANSICAO_INVALIDA,2,TRANSICAO_INVALIDA,2,True
+recrutamento,divulgar_vaga > triar_curriculos > entrevistar,INCOMPLETA,3,INCOMPLETA,3,True
+recrutamento,divulgar_vaga > entrevistar,TRANSICAO_INVALIDA,1,TRANSICAO_INVALIDA,1,True
+recrutamento,divulgar_vaga > triar_curriculos > entrevistar > oferecer_vaga > aceitar_oferta > entrevistar,TRANSICAO_INVALIDA,5,TRANSICAO_INVALIDA,5,True
+recrutamento,divulgar_vaga > triar_curriculos > entrevistar > contratar,DESCONHECIDA,3,DESCONHECIDA,3,True
+recrutamento,triar_curriculos > divulgar_vaga,TRANSICAO_INVALIDA,0,TRANSICAO_INVALIDA,0,True
