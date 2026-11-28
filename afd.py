@@ -110,3 +110,42 @@ class AFD:
     def __repr__(self) -> str:
         return (f"AFD(|Q|={len(self.estados)}, |Σ|={len(self.alfabeto)}, "
                 f"|δ|={len(self.transicoes)}, q0={self.inicial!r}, F={sorted(map(str, self.finais))})")
+
+    def para_dot(self, percurso: Optional[Iterable[str]] = None) -> str:
+        """Descreve o autômato na linguagem DOT (Graphviz).
+
+        percurso -> estados a destacar, normalmente Resultado.percurso
+        """
+        def citar(texto) -> str:
+            return '"' + str(texto).replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+        def livre(nome: str) -> str:                      # identificador de nó ainda não usado
+            while nome in usados:
+                nome += "_"
+            usados.add(nome)
+            return nome
+
+        visitados = set(percurso or ())
+        usados: set = set()
+        ids = {e: livre(str(e)) for e in self.estados}    # 1 e "1" viram nós diferentes
+        entrada = livre("__inicio__")                     # nó invisível de onde sai a seta inicial
+
+        linhas = [
+            "digraph AFD {",
+            "    rankdir=LR;",
+            '    node [shape=circle, fontname="Helvetica"];',
+            '    edge [fontname="Helvetica", fontsize=11];',
+            f'    {citar(entrada)} [shape=point, style=invis, label="", width=0];',
+        ]
+        for estado in self.estados:
+            atributos = ["shape=doublecircle" if estado in self.finais else "shape=circle"]
+            if estado in visitados:
+                atributos.append('style=filled, fillcolor="#ffd966", penwidth=2')
+            if ids[estado] != str(estado):
+                atributos.append(f"label={citar(estado)}")
+            linhas.append(f"    {citar(ids[estado])} [{', '.join(atributos)}];")
+        linhas.append(f"    {citar(entrada)} -> {citar(ids[self.inicial])};")
+        for origem, atividade, destino in self.transicoes:
+            linhas.append(f"    {citar(ids[origem])} -> {citar(ids[destino])} [label={citar(atividade)}];")
+        linhas.append("}")
+        return "\n".join(linhas)
